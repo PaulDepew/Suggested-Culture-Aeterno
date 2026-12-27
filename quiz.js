@@ -2,7 +2,7 @@
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const G=Q.length/3, STORY=9, N=STORY+F.length, art=k=>`images/${k}.webp`, face=k=>`images/${k}-face.webp`;
-let ans=[], notes={}, at=-1, name='', aff='', set=null, seen=[];
+let ans=[], notes={}, at=-1, name='', aff='', fai='', fresh=false, set=null, seen=[];
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // A new quiz: three groups of story questions, none from the last quiz, with questions and answers in a new order.
 function deal(){
@@ -11,11 +11,11 @@ function deal(){
   return {q,f:F.map(f=>Math.random()*f.v.length|0),p:q.map(i=>mix([...Q[i][1].keys()]).join(''))};
 }
 const fits=(x,k)=>x[1].split(' ').includes(k)?3:x[2].split(' ').includes(k)?1.5:0;
-const push=(af,k)=>{const t=AFF[af]?.ties, i=t?Object.keys(t).indexOf(k):-1;return i<0?0:i<AFF[af].s?3:1.5};
+const push=(af,k,fa=fai)=>journey.lean('people',k,{aether:af,faith:fa});
 // Ties resolve by the answers given, not by a fixed order.
 function tie(a,k){const n=K.indexOf(k);let h=n*31+7;a.slice(0,STORY).forEach((v,i)=>h=(h*17+v*(i+3)+n*5)%997);return h}
-function tally(a,st=set,af=aff){
-  const s=Object.fromEntries(K.map(k=>[k,push(af,k)])), cards=[]; let win=null;
+function tally(a,st=set,af=aff,fa=fai){
+  const s=Object.fromEntries(K.map(k=>[k,push(af,k,fa)])), cards=[]; let win=null;
   const rank=()=>[...K].sort((x,y)=>s[y]-s[x]||tie(a,x)-tie(a,y));
   for(let i=0;i<N;i++){
     if(i<STORY){ if(a[i]==null)break; const x=Q[st.q[i]][1][a[i]]; K.forEach(k=>s[k]+=fits(x,k)) }
@@ -26,11 +26,11 @@ function tally(a,st=set,af=aff){
   }
   const order=rank(); if(win){order.splice(order.indexOf(win),1);order.unshift(win)}
   const max=st.q.length/3*6+F.reduce((n,f)=>n+f.p,0);
-  return {s,order,win,cards,pct:k=>Math.min(100,Math.round(s[k]/(max+push(af,k))*100))};
+  return {s,order,win,cards,pct:k=>Math.min(100,Math.round(s[k]/(max+push(af,k,fa))*100))};
 }
 window.culture={tally,deal,push,Q,F,K};
 
-const state=()=>({ans,notes,at,name,aff,set,seen});
+const state=()=>({ans,notes,at,name,aff,fai,set,seen});
 function save(){try{localStorage.setItem('aeterno-culture',JSON.stringify(state()))}catch{}}
 function show(id){for(const x of['intro','quiz','wait','res'])$(x).hidden=x!=id;scrollTo(0,0);$('t-'+id).focus({preventScroll:true})}
 function tint(o){const r=document.documentElement.style;r.setProperty('--a',L[o[0]].g);r.setProperty('--b',L[o[1]].g)}
@@ -104,6 +104,7 @@ function result(){
   $('rows').innerHTML=r.order.map((x,i)=>`<div class="row${i<4?' on':''}"><span>${L[x].n}</span><u><i style="width:${r.pct(x)}%;background:${L[x].g};animation-delay:${.2+i*.04}s"></i></u><span>${r.pct(x)}%</span></div>`).join('');
   const w=Object.keys(notes).map(Number).filter(i=>i<N&&notes[i]?.trim()).sort((a,b)=>a-b); last.w=w;
   $('words').hidden=!w.length; $('words').querySelector('dl').innerHTML=w.map(i=>`<dt>${esc(title(i))}</dt><dd>${esc(notes[i].trim())}</dd>`).join('');
+  journey.put({people:k},fresh); if(w.length)journey.put({words:{people:w.map(i=>[title(i),notes[i].trim()])}},fresh); fresh=false;
   $('said').textContent=''; show('res'); save();
 }
 $('all').innerHTML=K.map(k=>{const e=L[k];return `<details><summary><img src="${face(k)}" alt="" loading="lazy" width="52" height="52"><span>${e.n}<small>${kind(k)}. ${e.t[0].toUpperCase()+e.t.slice(1)}</small></span></summary><div class="txt"><p>${e.hist}</p><p><b>${e.creed[0]}.</b> ${e.creed[1]}</p><p><b>Look and dress.</b> ${e.look} ${e.dress}</p><p><b>How others see them.</b> ${e.seen}</p><p><b>Languages.</b> ${tongues(k)} <b>Tool.</b> ${GIFT[k].tool}. <b>${GIFT[k].name}, once per Long Rest.</b> ${GIFT[k].text}</p><img src="${art(k)}" alt="Sketchbook page of the ${e.n.replace(/^The /,'')}" loading="lazy"></div></details>`}).join('');
@@ -195,15 +196,20 @@ for(const [d,b] of[['dlg','closedlg'],['big','closebig']]){$(b).onclick=()=>$(d)
 $('plate').onclick=()=>$('big').showModal();
 
 // ---- Buttons and saving
-function go(){at<0?show('intro'):at>=N?result():ask()}
+// Before a quiz starts, take over whatever the other quizzes already know.
+function sync(){if(at>=0||ans.length)return;const c=journey.now;if(c.who&&document.activeElement!=$('who')){name=c.who;$('who').value=name}aff=c.aether||'';fai=c.faith||'';$('aff').value=aff;$('fai').value=fai}
+journey.onChange(sync);
+function go(){sync();at<0?show('intro'):at>=N?result():ask()}
 $('aff').innerHTML='<option value="">I do not know yet</option>'+Object.entries(AFF).map(([k,x])=>`<option value="${k}">${x.n}, ${x.tag}</option>`).join('');
-$('aff').onchange=()=>{aff=$('aff').value;ans.length=Math.min(ans.length,STORY);save()}; // the narrowing rounds depend on it
+$('aff').onchange=()=>{aff=$('aff').value;ans.length=Math.min(ans.length,STORY);save();journey.put({aether:aff})}; // the narrowing rounds depend on it
 $('start').onclick=()=>{name=$('who').value;if(!set||!ans.length)set=deal();at=0;go()};
-$('who').oninput=()=>{name=$('who').value;save()};
+$('who').oninput=()=>{name=$('who').value;save();journey.put({who:name})};
+$('fai').innerHTML=journey.options('faith');
+$('fai').onchange=()=>{fai=$('fai').value;ans.length=Math.min(ans.length,STORY);save();journey.put({faith:fai})};
 $('who').onkeydown=x=>{if(x.key=='Enter')$('start').click()};
 $('opts').onchange=x=>{const v=+x.target.value;if(ans[at]!==v){ans[at]=v;ans.length=at<STORY?Math.min(ans.length,Math.max(at+1,STORY)):at+1}$('need').textContent='';dis();save();kick(3)};
 $('note').oninput=()=>{notes[at]=$('note').value;save()};
-$('form').onsubmit=x=>{x.preventDefault();if(ans[at]==null){$('need').textContent='Choose the answer closest to yours to continue.';return}at++;at>=N?reveal():go()};
+$('form').onsubmit=x=>{x.preventDefault();if(ans[at]==null){$('need').textContent='Choose the answer closest to yours to continue.';return}at++;if(at>=N){fresh=true;reveal()}else go()};
 $('skip').onclick=result;
 $('back').onclick=()=>{at--;go()};
 $('change').onclick=()=>{at=0;go()};
@@ -225,12 +231,13 @@ const good=s=>s&&s.q?.length==STORY&&s.q.every(i=>Q[i])&&s.f?.length==F.length&&
 function boot(d){
   if(!d||!Array.isArray(d.ans))try{d=JSON.parse(localStorage.getItem('aeterno-culture'))}catch{}
   if(d&&Array.isArray(d.ans)){
-    seen=Array.isArray(d.seen)?d.seen:[];name=d.name||'';aff=AFF[d.aff]?d.aff:'';$('who').value=name;$('aff').value=aff;
+    seen=Array.isArray(d.seen)?d.seen:[];name=d.name||'';aff=AFF[d.aff]?d.aff:'';$('who').value=name;$('aff').value=aff;fai=d.fai||'';$('fai').value=fai;
     if(good(d.set)){set=d.set;ans=d.ans.map(v=>v==null?null:+v);notes=d.notes||{};at=Math.min(d.at,N);
       if(at>0&&[...Array(at).keys()].some(i=>!(ans[i]>=0&&ans[i]<(i<STORY?5:F[i-STORY].k)))){at=-1;ans=[]}}
   }
   go();
 }
 const hot=window.claude?.hot; hot?.snapshot?.(state);
-hot?.ready?hot.ready(boot):boot(hot?.data);
+const begin=d=>{boot(d);journey.mount('people')};
+hot?.ready?hot.ready(begin):begin(hot?.data);
 }

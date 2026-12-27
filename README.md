@@ -12,6 +12,13 @@ It is the companion to [Aether Affinity](https://pauldepew.github.io/Aether-Affi
 - `images/`: the artwork (`name.webp`) and portraits (`name-face.webp`)
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
+## The journey through all three quizzes
+[Aether Affinity](https://pauldepew.github.io/Aether-Affinity/), [Suggested Culture](https://pauldepew.github.io/Suggested-Culture-Aeterno/) and [Faiths of Aeterno](https://pauldepew.github.io/Faiths-of-Aeterno/) build one character together, in any order.
+- The bar at the top shows what the player has so far. The character is saved in their browser and shared by all three sites.
+- Each result nudges the next quiz: 3 points for a strong tie, 1.5 for a lighter one, in every direction.
+- When all three are known, from the quizzes or chosen from a list, **Character** opens one combined report: how the three fit together, everything for the character sheet, lore, questions and notes. It can be copied as an image, as text or as a link.
+- `journey.js` does all of this and is the same file in every site. It is generated, so do not edit it. After changing lore, gifts or emblems in any site, run `node tools/build-journey.mjs` in the Faiths-of-Aeterno repository, with the three repositories side by side in folders named `aether-affinity`, `suggested-culture-aeterno` and `faiths-of-aeterno`. Then upload all three.
+
 ## Hosting on GitHub Pages
 Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
 
