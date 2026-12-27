@@ -19,6 +19,12 @@ It is the companion to [Aether Affinity](https://pauldepew.github.io/Aether-Affi
 - When all three are known, from the quizzes or chosen from a list, **Character** opens one combined report: how the three fit together, everything for the character sheet, lore, questions and notes. It can be copied as an image, as text or as a link.
 - `journey.js` does all of this and is the same file in every site. It is generated, so do not edit it. After changing lore, gifts or emblems in any site, run `node tools/build-journey.mjs` in the Faiths-of-Aeterno repository, with the three repositories side by side in folders named `aether-affinity`, `suggested-culture-aeterno` and `faiths-of-aeterno`. Then upload all three.
 
+### The encyclopedia
+
+Every affinity, people, faith and patron has its own entry. Each part stays locked until its quiz has given a suggestion, so the suggestion always comes first. Runner-up suggestions, match rows and patrons link straight to their entries.
+
+Any entry can be chosen for the character, whatever the quiz suggested. A link such as `#read=people.salt` or `#read=faith.wave.wave1` opens one entry, if its part is unlocked. "Start a new character" locks everything again.
+
 ## Hosting on GitHub Pages
 Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
 

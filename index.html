@@ -144,10 +144,10 @@ blockquote{margin:0;padding-left:16px;border-left:3px solid var(--a);font:22px/1
 .row u{display:block;height:14px;border-radius:7px;background:#403e47;overflow:hidden}.row u i{display:block;height:100%;border-radius:7px;transform-origin:left;animation:grow 1s both cubic-bezier(.2,.8,.2,1)}.row.on{font-weight:700}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 #words dt{font-weight:700;margin-top:16px}#words dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-#all details{border-top:1px solid var(--line)}#all summary{display:flex;gap:14px;align-items:center;color:var(--ink)}#all summary img{width:52px;height:52px;border-radius:6px;flex:none}#all summary small{display:block;color:var(--soft);font-weight:400;font-size:16px}
-#all .txt{display:grid;gap:12px;padding:6px 0 22px 66px}#all .txt img{border-radius:10px;max-width:520px}
 summary{cursor:pointer;color:var(--act);font-weight:700;padding:10px 0;min-height:44px}
-@media(max-width:680px){#res .top,.two,.rows{grid-template-columns:minmax(0,1fr)}.kin{grid-template-columns:minmax(0,1fr)}.kin .box{grid-template-columns:96px minmax(0,1fr)}.kin img{grid-row:span 3}#all .txt{padding-left:0}#res figure{order:-1}}
+@media(max-width:680px){#res .top,.two,.rows{grid-template-columns:minmax(0,1fr)}.kin{grid-template-columns:minmax(0,1fr)}.kin .box{grid-template-columns:96px minmax(0,1fr)}.kin img{grid-row:span 3}#res figure{order:-1}}
+a.row{color:inherit;text-decoration:none;border-radius:6px}a.row:hover,a.row:focus-visible{background:#3a3841}a.row:hover span:first-child{text-decoration:underline}
+a.box{color:inherit;text-decoration:none;transition:transform .15s}a.box:hover{transform:translateY(-2px);border-color:var(--act)}.box .go{color:var(--act);text-decoration:underline;font-weight:700}
 </style>
 <section id="res" hidden>
   <div class="band"><div class="in top">
@@ -176,10 +176,10 @@ summary{cursor:pointer;color:var(--act);font-weight:700;padding:10px 0;min-heigh
     <div class="gap"><h2>Questions to bring your character to life</h2><ol id="asks"></ol></div>
     <div class="gap box" id="affbox"></div>
     <div class="gap"><h2>Peoples close to you</h2><p>If your first match does not feel right, start here. They also make good friends, rivals or parents.</p><div class="kin" id="subs"></div></div>
-    <div class="gap"><h2>All twenty-one matches</h2><p>The percentage shows how strongly your answers pointed to each people.</p><div class="rows" id="rows"></div></div>
+    <div class="gap"><h2>All twenty-one matches</h2><p>The percentage shows how strongly your answers pointed to each people. Choose any of them to read more.</p><div class="rows" id="rows"></div></div>
     <div class="gap"><div data-journey-next></div></div>
     <div class="gap" id="words" hidden><h2>In your own words</h2><dl></dl></div>
-    <details class="gap" id="every"><summary>Read about every people</summary><div id="all"></div></details>
+    <div data-journey-explore></div>
     <div class="acts"><button class="main" id="copy2">Copy as image</button><button id="change">Change my answers</button><button id="again">Start over with new questions</button></div>
   </div></div>
 </section>
