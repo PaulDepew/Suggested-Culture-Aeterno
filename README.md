@@ -20,6 +20,14 @@ Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (
 - For a story answer, cultures it fits best get 3 points and cultures it also fits get 1.5. Narrowing rounds are worth 3, 3, 3 and 4. The last choice decides the winner.
 - An affinity gives 3 points to its strongest cultures and 1.5 to its lighter ones, about as much as one story answer.
 
+## Background gifts
+`GIFT` in `lore.js` holds what each culture grants. Every culture gets the same three things, so they stay balanced:
+- **Languages:** three in total, the same number every 5.5e character starts with. Each Aeterno tongue is matched to a 5.5e language.
+- **One tool proficiency**, different for every culture.
+- **One small gift, once per Long Rest**, usually Advantage on a single narrow roll. None repeats an Aether Affinity perk.
+
+They add to the normal 5.5e background and do not replace it.
+
 ## Editing safely
 - Every story question must use all 21 cultures exactly once across its answers.
 - In each group of three questions, every culture must be a best fit exactly once. That keeps the quiz fair.

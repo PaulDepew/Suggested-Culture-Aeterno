@@ -83,13 +83,16 @@ function affinity(k){
   body.push(`${x.n} gave a small push toward ${names.slice(0,-1).join(', ')}${names.length>1?' and ':''}${names.at(-1)}.`);
   return {title:`Your affinity: ${x.n}, ${x.tag}`,body,g:x.g};
 }
-function facts(e){return [[`What you believe: ${e.creed[0]}`,e.creed[1]],['How others see you',e.seen],['How you look',e.look],['What you wear',e.dress],['What you speak',e.lang]]}
+function facts(e){return [[`What you believe: ${e.creed[0]}`,e.creed[1]],['How others see you',e.seen],['How you look',e.look],['What you wear',e.dress]]}
+// What a people gives its children: [heading, main line, detail]
+const gifts=k=>{const g=GIFT[k];return [['Languages',tongues(k),`${/^Common( and (?!the)[^,]+)?\.$/.test(L[k].lang)?'':L[k].lang+' '}${g.more}${g.rare?' This counts as a rare language, and it takes the place of one standard language.':''}`],['Tool proficiency',g.tool+'.','Your people taught you this trade, or you picked it up by watching.'],[`Once per Long Rest: ${g.name}`,g.text,'']]};
 function result(){
   timers.forEach(clearTimeout);
   const r=tally(ans), k=r.win, e=L[k], subs=r.order.slice(1,4), who=name.trim(), af=affinity(k); tint(r.order);
   $('for').textContent=who?`The people who would claim ${who}`:'The people who would claim you';
   $('t-res').textContent=`${e.n}, ${e.t}`; $('kin').textContent=kind(k); $('read').textContent=e.r; $('quote').textContent=`\u201c${e.q[0]}\u201d`; $('by').textContent=e.q[1];
   $('art').src=art(k); $('art').alt=`Sketchbook page of the ${e.n.replace(/^The /,'')}: ${e.look}`; $('bigart').src=art(k); $('bigart').alt=$('art').alt;
+  $('gifts').innerHTML=gifts(k).map(([t,x,d],i)=>`<div class="box${i==2?' hot':''}"><h3>${t}</h3><p>${i<2?`<b>${x}</b>`:x}</p>${d?`<p class="small" style="color:var(--soft)">${d}</p>`:''}</div>`).join(''); $('rule').textContent=RULE;
   $('hist').textContent=e.hist; $('how').textContent=e.names.how; $('cls').textContent=e.cls;
   $('facts').innerHTML=facts(e).map(([t,x])=>`<div class="box"><h3>${t}</h3><p>${x}</p></div>`).join('')+(e.secret?`<div class="box hot"><h3>What only your people know</h3><p>${e.secret}</p></div>`:'');
   const nt=e.note||(e.sp=='Human'?HUMAN:''); $('dm').hidden=!nt; $('dm').innerHTML=nt?`<b>Talk to your DM</b><p>${nt}</p>`:'';
@@ -103,10 +106,10 @@ function result(){
   $('words').hidden=!w.length; $('words').querySelector('dl').innerHTML=w.map(i=>`<dt>${esc(title(i))}</dt><dd>${esc(notes[i].trim())}</dd>`).join('');
   $('said').textContent=''; show('res'); save();
 }
-$('all').innerHTML=K.map(k=>{const e=L[k];return `<details><summary><img src="${face(k)}" alt="" loading="lazy" width="52" height="52"><span>${e.n}<small>${kind(k)}. ${e.t[0].toUpperCase()+e.t.slice(1)}</small></span></summary><div class="txt"><p>${e.hist}</p><p><b>${e.creed[0]}.</b> ${e.creed[1]}</p><p><b>Look and dress.</b> ${e.look} ${e.dress}</p><p><b>How others see them.</b> ${e.seen}</p><img src="${art(k)}" alt="Sketchbook page of the ${e.n.replace(/^The /,'')}" loading="lazy"></div></details>`}).join('');
+$('all').innerHTML=K.map(k=>{const e=L[k];return `<details><summary><img src="${face(k)}" alt="" loading="lazy" width="52" height="52"><span>${e.n}<small>${kind(k)}. ${e.t[0].toUpperCase()+e.t.slice(1)}</small></span></summary><div class="txt"><p>${e.hist}</p><p><b>${e.creed[0]}.</b> ${e.creed[1]}</p><p><b>Look and dress.</b> ${e.look} ${e.dress}</p><p><b>How others see them.</b> ${e.seen}</p><p><b>Languages.</b> ${tongues(k)} <b>Tool.</b> ${GIFT[k].tool}. <b>${GIFT[k].name}, once per Long Rest.</b> ${GIFT[k].text}</p><img src="${art(k)}" alt="Sketchbook page of the ${e.n.replace(/^The /,'')}" loading="lazy"></div></details>`}).join('');
 $('copytxt').onclick=async()=>{
   const {r,k,e,subs,who,af,sample,nt,w}=last;
-  const txt=[`${who?who+': ':''}${e.n}, ${e.t}`,kind(k),'',e.r,'',`Your history: ${e.hist}`,'',...facts(e).flatMap(([a,b])=>[`${a}. ${b}`]),...(e.secret?[`What only your people know: ${e.secret}`]:[]),'',`Your name: ${e.names.how} For example: ${sample}.`,'',`Paths that come naturally: ${e.cls}`,'','Questions to bring your character to life:',...e.ask.map(x=>'- '+x),...(af?['',af.title,...af.body]:[]),...(nt?['',`Talk to your DM: ${nt}`]:[]),'',`Close to: ${subs.map(x=>`${L[x].n} (${r.pct(x)}%)`).join(', ')}`,...(w.length?['','In my own words:',...w.map(i=>`${title(i)}\n${notes[i].trim()}`)]:[])].join('\n');
+  const txt=[`${who?who+': ':''}${e.n}, ${e.t}`,kind(k),'',e.r,'',`Your history: ${e.hist}`,'',...facts(e).flatMap(([a,b])=>[`${a}. ${b}`]),...(e.secret?[`What only your people know: ${e.secret}`]:[]),'','What your people gave you:',...gifts(k).map(([a,b])=>`${a}. ${b}`),RULE,'',`Your name: ${e.names.how} For example: ${sample}.`,'',`Paths that come naturally: ${e.cls}`,'','Questions to bring your character to life:',...e.ask.map(x=>'- '+x),...(af?['',af.title,...af.body]:[]),...(nt?['',`Talk to your DM: ${nt}`]:[]),'',`Close to: ${subs.map(x=>`${L[x].n} (${r.pct(x)}%)`).join(', ')}`,...(w.length?['','In my own words:',...w.map(i=>`${title(i)}\n${notes[i].trim()}`)]:[])].join('\n');
   try{await navigator.clipboard.writeText(txt);$('said').textContent='Text copied. Paste it into a message to your DM.'}
   catch{$('said').textContent='Your browser blocked copying. Select the text on this page, or take a screenshot.'}
 };
@@ -145,6 +148,9 @@ function paint(x,H,pics){
   const f=facts(e).map(([t,b])=>[t,[[b]]]); if(e.secret)f.push(['What only your people know',[[e.secret]],e.g]);
   for(let i=0;i<f.length;i+=2)y=boxes(y,f.slice(i,i+2));
   if(nt)y=boxes(y,[['Talk to your DM',[[nt]],e.g]]);
+  y=head('What your people gave you',M,y+26)+14;
+  const gf=gifts(k).map(([t,b,d],i)=>[t,[[b,i<2?`700 22px ${BODY}`:0],...(d?[[d,`19px ${BODY}`,27,SOFT]]:[])],i==2?e.g:0]);
+  y=boxes(y,gf.slice(0,2));y=boxes(y,[gf[2]]);y=text(RULE,M,y-4,FULL,`19px ${BODY}`,27,SOFT)+18;
   y=boxes(y,[['Your name',[[e.names.how],[sample,`27px ${HEAD}`,36,e.g]]],['Paths that come naturally',[[e.cls],['None of this is a rule.',`19px ${BODY}`,27,SOFT]]]]);
   y=head('Questions to bring your character to life',M,y+26)+12;
   for(const q of e.ask){const y0=y;y=text(q,M+20,y+4,FULL-20,`23px ${BODY}`,33)+4;x.fillStyle=e.g;x.fillRect(M,y0,4,y-y0);y+=12}
