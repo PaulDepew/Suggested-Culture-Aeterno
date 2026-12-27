@@ -1,0 +1,27 @@
+# Suggested Culture of Aeterno
+
+A character quiz for players in the world of Aeterno. Thirteen questions suggest which of the 21 playable cultures a character belongs to, then teach the player what they need to know to play one: history, beliefs, looks, names, languages, class hints and questions to build on.
+
+It is the companion to [Aether Affinity](https://pauldepew.github.io/Aether-Affinity/). Players who know their Aether affinity can enter it, and it gives a small push toward cultures that share the element.
+
+## Files
+- `index.html`: page layout and styling
+- `lore.js`: everything about each culture, the name lists and the Aether affinity ties
+- `questions.js`: the story questions and the narrowing rounds
+- `quiz.js`: scoring, the result page and the shareable image
+- `images/`: the artwork (`name.webp`) and portraits (`name-face.webp`)
+- `.nojekyll`: tells GitHub Pages to serve the files as they are
+
+## Hosting on GitHub Pages
+Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
+
+## How scoring works
+- A quiz uses nine story questions (three groups of three, from a pool of 18) and four narrowing rounds.
+- For a story answer, cultures it fits best get 3 points and cultures it also fits get 1.5. Narrowing rounds are worth 3, 3, 3 and 4. The last choice decides the winner.
+- An affinity gives 3 points to its strongest cultures and 1.5 to its lighter ones, about as much as one story answer.
+
+## Editing safely
+- Every story question must use all 21 cultures exactly once across its answers.
+- In each group of three questions, every culture must be a best fit exactly once. That keeps the quiz fair.
+- Every narrowing question needs one line for each culture.
+- Leave GM-only secrets out of `lore.js`. Anyone can read it.
