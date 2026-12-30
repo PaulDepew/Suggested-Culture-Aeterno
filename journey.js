@@ -690,6 +690,38 @@ const SUB=Object.fromEntries(K.map(k=>[k,Object.keys(P).filter(p=>P[p][0]==k)]))
 // The two roads of the Church share all ten Paragons. Each road leans toward its own five.
 SUB.hearth=SUB.heart=[...SUB.hearth,...SUB.heart];
 
+// ---- Paintings of the arch-wyrds, the Dragon Sages, the Hirdtree and the Empress: what each shows, its width and its height.
+// Each has images/patrons/<key>.webp, and <key>-face.webp for small round places.
+const ART={
+herio:['A towering figure of bark and rags under a huge red-capped mushroom. A fawn sleeps in the hollow of his chest, and seedlings come up in every footprint behind him. A farmer has taken off his hat.',840,1260],
+hisui:['An immense serpent of green jade lies coiled in caverns beneath a mountain town. Cities and armies are carved in its scales, and three miners with a lantern stand no taller than its eye.',840,1260],
+hvit:['A colossal white bear made of driven snow roars over a hunched traveler with one small cooking fire. Inside its ribs of blue ice are a longship, a tower, a herd and a row of people.',840,1493],
+ingon:['A giant lion-headed king with a mane of golden, running beasts strides forward with his sword raised, trailing broken chains. The peoples of the plains watch him go by.',840,1260],
+koke:['A mountain of a man made of mossy boulders sits smiling with a bird\u2019s nest in his cupped hands. Four seasons lie on his shoulders and knees, a red shrine stands on his leg, and small stacked stones line the stream.',840,1260],
+koosh:['A vast eagle spreads wings made of hundreds of birds, golden in the sun on one side and dark with storm on the other. Lightning crowns its head. The shadow on the plain below is not the shadow of a bird.',1200,675],
+manma:['An enormous laughing frog in a harvest hat floats over a village on a cloud, smoking a pipe. There are rice terraces on his belly, and food drifts down on little parasols to a cheering crowd.',840,1260],
+otsu:['A masked fox spirit in trailing black robes holds up the moon in one hand. Strings of paper name tags hang from her arm, and stars shine in her violet tails.',840,1260],
+raythe:['A monstrous black wolf in a white mask stands among ruined arches with swords in its back. Gold runs from its eyes into the two bowls of a great scale. Two small figures wait between its legs, and there is a yellow bow on its paw.',840,1260],
+whims:['Seven dogs of every size and color race across the night sky in bright neckerchiefs. Below them the eighth, a great wolf made of stars, bends its head to a ragged child.',1200,675],
+hird:['A colossal twisted tree with worlds caught among its branches. One is blue and bright with cloud. One is cracked, and roots have been wound around it to hold it together.',840,1493],
+kudaa:['A great pale green stag with a smiling wooden mask for a face and living branches for antlers walks through flowers. Something golden shines in its chest, and an Aelf sleeps on its back.',840,968],
+s_adamas:['A bald monk in black robes sits in a garden of raked sand with his beads in his hands. Broken swords lie all around him, and a battering ram has split against his back. Two golems of violet crystal kneel behind him.',840,1260],
+s_aer:['A laughing minstrel in fluttering blue and red robes balances on a palace wall on one bare foot and writes on the wind with a feather. Below him a whole court chases its hats.',840,1260],
+s_lumen:['A tall golden-haired king in gold armor stands on a palace stair with rays of light behind him and a golden dragon coiled around the sun. The court bows, and shields its eyes.',840,1260],
+s_est:['A wild-haired artisan in a patchwork robe kneels at a low table and paints on the air. The crane he is painting has begun to fly away, and a general stands behind him, still waiting.',840,1260],
+s_gaea:['A dark-skinned woman with flowers in her hair sits with a sleeping child in her lap. Her green skirts have become a hillside with a stream, and roots pull a siege engine to pieces behind her.',840,1260],
+s_hydor:['A serene sage sits upon still water with a shell between his hands, and an army waits on either shore. His reflection in the lake is a dragon.',840,1260],
+s_interitus:['A withered old scholar in a rotting purple robe sits bowed in an overgrown ruin with mushrooms growing from his brow. He is touching the ground, where something green has come up.',840,1260],
+s_kryos:['A tall pale figure in robes of frost leans on a scythe of ice and holds up a single petal. Around him a garden party has stopped, with a cat in mid-leap and a cup in mid-fall.',840,1260],
+s_non:['A beautiful figure with floor-length hair, robed in emptiness and starlight, holds out a black sphere. A great bell beside them makes no sound, a tower fades away behind them, and three scholars sit listening.',840,1260],
+s_nox:['A smiling wanderer in a wide straw hat and a striped cloak leans on a bridge at dusk, tossing a coin. His shadow is a dragon, and a man behind him has just stepped in something.',840,1260],
+s_tempus:['A slender silver-haired warrior in dark armor stands in the rain in the middle of a battle with one finger raised. A single thread of lightning falls on the tip of one banner pole.',840,1260],
+s_pir:['A grinning showman with a mane of fire strikes a pose on a stage in a blazing red robe. Castles and horses pour from his pipe as smoke, the theater is burning, and the crowd is delighted.',840,1260],
+cyrene:['The young Empress sits in red and gold with a green gem in her hand. Her skirts fall in twelve colors, twelve dragons ride the clouds about her, and the whole court kneels in rows.',840,1493]
+};
+// Faiths that open on a painting and not on their emblem.
+const COVER={hird:'hird',sages:'cyrene',order:'cyrene'};
+
 // ---- How somebody holds a faith. The last question of the quiz.
 const HOLD=[
  ['Openly. I practice every day, and people know it.','The Devout','You keep your faith in plain sight, and it gives your days their shape. People know what to expect of you.','What would it take for you to miss a day?'],
@@ -742,7 +774,7 @@ aether:{n:'Aether',g:'#fff6e2',tag:'pure magic',s:2,f:{sages:'when all twelve So
 malicor:{n:'Malicor',g:'#c2566e',tag:'pure destruction',s:1,f:{dread:'something broken answers when you call, and you did not have to learn how',hearth:'the Mother gave comfort to the broken, and you may need some',thorn:'you know what it is to be hunted for what you are'},p:'troubadour raythe dread1 dread3'}
 };
 
-return {L,P,SUB,HOLD,CUL,AFF,BLESS,STAND}})();
+return {L,P,SUB,HOLD,CUL,AFF,BLESS,STAND,ART,COVER}})();
 const EMB=(()=>{
 // Emblems, drawn in code to match the house crests: a disc, a double ring and one flat symbol.
 // Each is [background, foreground, symbol]. The symbol fits a 100 x 100 square. The twelve house crests are images.
@@ -904,7 +936,7 @@ function lean(kind,k,c){
 }
 const nameOf=(kind,k)=>kind=='aether'?AE[k].n:kind=='people'?PEO.L[k].n:FAI.L[k].n, short=(kind,k)=>kind=='faith'?(church(k)?'Reverent Church':FAI.L[k].s):nameOf(kind,k), glow=(kind,k)=>(kind=='aether'?AE:kind=='people'?PEO.L:FAI.L)[k].g;
 const options=(kind,now='')=>'<option value="">I do not know yet</option>'+Object.keys(kind=='aether'?AE:kind=='people'?PEO.L:FAI.L).map(k=>`<option value="${k}"${k==now?' selected':''}>${esc(kind=='aether'?`${AE[k].n}, ${AE[k].m}`:kind=='faith'&&church(k)?FAI.L[k].n+(k=='hearth'?' (duty)':' (passion)'):nameOf(kind,k))}</option>`).join('');
-const emblem=k=>{const u=EMB(k);return u.startsWith('images/')?ROOT+SITE.faith.path+u:u}, elementArt=k=>emblem(k=='aether'?'sages':k=='malicor'?'dread1':'s_'+k), peopleArt=k=>`${ROOT}${SITE.people.path}images/${k}.webp`, faceArt=k=>`${ROOT}${SITE.people.path}images/${k}-face.webp`;
+const emblem=k=>{const u=EMB(k);return u.startsWith('images/')?ROOT+SITE.faith.path+u:u}, elementArt=k=>emblem(k=='aether'?'sages':k=='malicor'?'dread1':'s_'+k), painting=k=>`${ROOT}${SITE.faith.path}images/patrons/${k}.webp`, face=k=>FAI.ART[k]?painting(k).replace('.webp','-face.webp'):emblem(k), peopleArt=k=>`${ROOT}${SITE.people.path}images/${k}.webp`, faceArt=k=>`${ROOT}${SITE.people.path}images/${k}-face.webp`;
 /** The patron to show when a faith was chosen from a list and not through the quiz. */
 const patronOf=c=>c.patron||[...FAI.SUB[c.faith]].sort((x,y)=>score(y,c)-score(x,c))[0];
 const score=(p,c)=>(/^[sh]_/.test(p)&&p.slice(2)==c.aether?3:FAI.AFF[c.aether]?.p.split(' ').includes(p)?1.5:0)+(FAI.CUL[c.people]?.p.split(' ').includes(p)?1.5:0)+(FAI.P[p][0]==c.faith?.5:0);
@@ -941,13 +973,13 @@ function report(c){
   const key=c.people; sample[key]??=PEO.NAME[key]();
   const label=labels(pk);
   const words=KINDS.flatMap(k=>c.words?.[k]||[]);
-  return {who,lead,title:who||`${P.n}, ${A.n}`,line:`${P.n} \u00b7 ${A.n} \u00b7 ${church(c.faith)?FAI.L[c.faith].n:F.s}`,g:P.g,g2:A.g,art:peopleArt(c.people),seals:[[elementArt(c.aether),A.n],[emblem(c.faith),F.n],[emblem(pk),Z[1]]],alt:P.look,
+  return {who,lead,title:who||`${P.n}, ${A.n}`,line:`${P.n} \u00b7 ${A.n} \u00b7 ${church(c.faith)?FAI.L[c.faith].n:F.s}`,g:P.g,g2:A.g,art:peopleArt(c.people),seals:[[elementArt(c.aether),A.n],[emblem(c.faith),F.n],[face(pk),Z[1]]],alt:P.look,
   blocks:[
    {h:'Who you are'},
    {b:[{t:`Your people: ${P.n}, ${P.t}`,l:[P.r],to:['people',c.people],g:P.g,img:faceArt(c.people)}]},
    {b:[{t:`Your element: ${A.n}, ${A.t}`,l:[A.r],s:`${A.tr}. An element of ${A.order}.`,to:['aether',c.aether],g:A.g,img:elementArt(c.aether)}]},
    {b:[{t:`Your faith: ${F.n}`,l:[F.r],s:`${FAI.STAND[F.st][0]} in the Kingdom.`,to:['faith',c.faith],g:F.g,img:emblem(c.faith)}]},
-   {b:[{t:`${F.pick}: ${Z[1]}`,l:[Z[5],...label.map(([a,b])=>`${a}: ${b}`)],s:cap(Z[2]),to:['faith',c.faith,pk],g:F.g,img:emblem(pk)}]},
+   {b:[{t:`${F.pick}: ${Z[1]}`,l:[Z[5],...label.map(([a,b])=>`${a}: ${b}`)],s:cap(Z[2]),to:['faith',c.faith,pk],g:F.g,img:face(pk)}]},
    {h:'How it fits together',p:verdict},
    {b:[{t:`${A.n} and ${the(P.n)}`,l:[fitAP],g:A.g},{t:`${A.n} and ${church(c.faith)?'the Church':low(F.s)}`,l:[fitAF],g:A.g}]},
    {b:[{t:`${cap(the(P.n))} and ${church(c.faith)?'the Church':low(F.s)}`,l:fitPF,g:P.g}]},
@@ -1030,7 +1062,7 @@ const CSS=`#intro,#wait{min-height:calc(100vh - 72px)!important}#j-bar{position:
 #j-read .in{max-width:1120px;margin:auto}#j-read h2{margin:clamp(30px,4vw,46px) 0 0}#j-read a:not(.j-go,.j-card){color:#a8e4e8}#j-read .j-tabs a{color:#f0ece4!important}#j-read .j-help{margin-top:8px;color:#c0bac2}
 .j-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.j-tabs a{display:grid;align-content:center;min-height:48px;padding:8px 20px;border:1.5px solid #625e6b;border-radius:9px;color:#f0ece4;text-decoration:none;font-weight:700;line-height:1.2}.j-tabs small{font-weight:400;color:#c0bac2;font-size:14px}.j-tabs [aria-current]{border-color:#a8e4e8;background:#a8e4e81f}.j-tabs a:hover{border-color:#a8e4e8}
 .j-find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:14px}.j-find label{display:grid;gap:6px;font-weight:700}.j-find :is(input,select){font:inherit;font-weight:400;width:100%;min-height:50px;padding:10px 12px;border:1.5px solid #625e6b;border-radius:8px;background:#2c2b31;color:#f0ece4}
-.j-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:18px}.j-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1.5px solid var(--e);border-radius:10px;background:#2c2b31;color:#f0ece4;text-decoration:none;line-height:1.35;transition:transform .15s,background .15s}.j-card:hover{transform:translateY(-2px);background:#34323a}.j-card img{width:84px;height:84px;border-radius:50%;object-fit:cover}.j-card h3{color:var(--e);font-size:22px}.j-card p{font-size:16px;color:#c0bac2}.j-card .j-tag{margin-top:4px}
+.j-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:18px}.j-card{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1.5px solid var(--e);border-radius:10px;background:#2c2b31;color:#f0ece4;text-decoration:none;line-height:1.35;transition:transform .15s,background .15s}a.j-card:hover{transform:translateY(-2px);background:#34323a}.j-card img{width:84px;height:84px;border-radius:50%;object-fit:cover}.j-card h3{color:var(--e);font-size:22px}.j-card p{font-size:16px;color:#c0bac2}.j-card .j-tag{margin-top:4px}
 .j-tag{display:inline-block;color:#1c1b1f;background:#a8e4e8;border-radius:12px;padding:1px 10px;font-size:14px;font-weight:700;margin-right:6px}.j-tag.own{background:#f6dfa8}
 .j-crumb{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:22px}.j-crumb a,.j-step a{font-weight:700;min-height:32px}
 .j-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.j-head.small{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.j-head>div{display:grid;gap:14px;justify-items:start}.j-head>img{border-radius:14px;border:3px solid var(--c)}.j-head.small>img{border:0;border-radius:50%;max-width:340px;margin:auto}.j-head .j-line{color:var(--c)}.j-head blockquote{margin:0;padding-left:16px;border-left:3px solid var(--c)}
@@ -1053,21 +1085,26 @@ function choose(kind,k,p){const o={[kind]:k};if(kind=='faith')o.patron=p||patron
 function entry(kind,k,p){
   if(kind=='aether'){const A=AE[k],rare=['aether','malicor'].includes(k);return {t:A.n,line:`${cap(A.t)}. The element of ${A.m}.`,g:A.g,img:elementArt(k),r:A.r,blocks:[
     {h:'At a glance'},{b:[{t:'Core values',l:[rare?'This is a rare affinity. Ask your DM before you choose it.':A.tr+'.']},{t:A.order,l:[rare?`The purest form of ${A.order}.`:`An element of ${A.order}.${A.sub?` When it stands close behind another element: ${A.sub[0].toLowerCase()+A.sub.slice(1)}`:''}`]}]},
-    {h:'What it gives you'},{b:[{t:`Always: ${A.always[0]}`,l:[A.always[2]],s:A.always[1]+'.'},{t:`Once per Long Rest: ${A.perk[0]}`,l:[A.perk[1]],g:A.g}]}]}}
+    {h:'What it gives you'},{b:[{t:`Always: ${A.always[0]}`,l:[A.always[2]],s:A.always[1]+'.'},{t:`Once per Long Rest: ${A.perk[0]}`,l:[A.perk[1]],g:A.g}]},...(rare?[]:[{h:'The Dragon Sage who sang it'},{b:[sageBox(k)]}])]}}
   if(kind=='people'){const P=PEO.L[k],G=PEO.GIFT[k],nt=P.note||(P.sp=='Human'?HUMAN:'');return {t:P.n,line:`${P.n.endsWith(P.sp)?'':P.sp+'. '}${cap(P.t)}.`,g:P.g,img:peopleArt(k),alt:P.look,big:true,r:P.r,q:P.q,blocks:[
     {h:'Who they are'},{b:[{t:'Their history',l:[P.hist],g:P.g}]},{b:[{t:`What they believe: ${P.creed[0]}`,l:[P.creed[1]]},{t:'How others see them',l:[P.seen]}]},{b:[{t:'How they look',l:[P.look]},{t:'What they wear',l:[P.dress]}]},
-    {h:'What they give you'},{b:[{t:'Languages',l:[PEO.tongues(k)],s:G.more},{t:'Tool proficiency',l:[G.tool+'.']}]},{b:[{t:`Once per Long Rest: ${G.name}`,l:[G.text],g:P.g}]},
+    ...(powers(k).length?[{h:'The powers they know',p:'Few peoples keep only one faith. These names come up most often.'},{cards:powers(k)}]:[]),{h:'What they give you'},{b:[{t:'Languages',l:[PEO.tongues(k)],s:G.more},{t:'Tool proficiency',l:[G.tool+'.']}]},{b:[{t:`Once per Long Rest: ${G.name}`,l:[G.text],g:P.g}]},
     {h:'Playing one'},{b:[{t:'Names',l:[P.names.how,`For example: ${PEO.NAME[k]()}.`]},{t:'Paths that come naturally',l:[P.cls],s:'None of this is a rule. Any class can be any of these.'}]},{q:P.ask},
     ...(P.secret?[{b:[{t:'Something only they know',l:['This people keeps a secret from outsiders. If you choose them, it appears in your character report.']}]}]:[]),...(nt?[{b:[{t:'Talk to your DM',l:[nt]}]}]:[])]}}
   const F=FAI.L[k],S=FAI.STAND[F.st],B=FAI.BLESS[k],god=['hearth','heart','wyrd','sages','order','dread'].includes(k);
-  if(p){const Z=FAI.P[p],el=/^[sh]_/.test(p)?p.slice(2):null;return {t:Z[1],line:cap(Z[2])+'.',g:F.g,img:emblem(p),r:Z[5],blocks:[{h:'At a glance'},{b:labels(p).slice(0,2).map(([t,x])=>({t,l:[x]}))},{b:[...labels(p).slice(2).map(([t,x])=>({t,l:[x]})),...(el?[{t:'Element',l:[`${AE[el].n}, the element of ${AE[el].m}.`],g:AE[el].g}]:[])]},
+  if(p){const Z=FAI.P[p],el=/^[sh]_/.test(p)?p.slice(2):null;return {t:Z[1],line:cap(Z[2])+'.',g:F.g,...(FAI.ART[p]?{img:painting(p),alt:FAI.ART[p][0],big:true}:{img:emblem(p)}),r:Z[5],blocks:[{h:'At a glance'},{b:labels(p).slice(0,2).map(([t,x])=>({t,l:[x]}))},{b:[...labels(p).slice(2).map(([t,x])=>({t,l:[x]})),...(el?[{t:'Element',l:[`${AE[el].n}, the element of ${AE[el].m}.`],g:AE[el].g}]:[])]},
     {h:'Playing a follower'},{b:[{t:'Paths that come naturally',l:[Z[7]]},{t:'Something you might say',l:[`\u201c${Z[9].replace(/[\u201c\u201d]/g,'')}\u201d`]}]},{q:[Z[8]]},...(p=='otsu'?[{b:[{t:'Talk to your DM',l:['Kingdom law forbids the worship of Otsukimi, and its followers are cursed with a terrible hunger.']}]}]:[])]}}
-  return {t:full3('faith',k),line:`${S[0]} in the Kingdom. ${cap(F.t)}.`,g:F.g,img:emblem(k),r:F.r,q:F.q,blocks:[
+  return {t:full3('faith',k),line:`${S[0]} in the Kingdom. ${cap(F.t)}.`,g:F.g,...(FAI.COVER[k]?{img:painting(FAI.COVER[k]),alt:FAI.ART[FAI.COVER[k]][0],big:true}:{img:emblem(k)}),r:F.r,q:F.q,blocks:[
     {h:'What they believe'},{b:[{t:'The teaching',l:[F.believe],g:F.g}]},{b:[{t:F.rite[0],l:[F.rite[1]]},{t:'Where it comes from',l:[F.hist]}]},{b:[{t:'How people know them',l:[F.sign]},{t:'The law, and what others think',l:[`${S[2]} ${F.seen}`]}]},{b:[{t:'Threads to other faiths',l:[F.tie]}]},
     {h:'What it gives you'},{b:[{t:`Keepsake: ${B.keep}`,l:[F.carry],s:'It works as a Holy Symbol, if your class uses one.'},{t:'Welcome',l:[B.welcome]}]},{b:[{t:`Once per Long Rest: ${B.name}`,l:[B.text],g:F.g}]},
-    {h:god?k=='order'?'The houses you could serve':k=='dread'?'Three very different stories':'Who you could follow':'Ways to keep it',p:'Choose one to read more.'},{cards:FAI.SUB[k].map(x=>[at('faith',k,x),emblem(x),FAI.P[x][1],cap(FAI.P[x][2])+'.',x])},
+    {h:god?k=='order'?'The houses you could serve':k=='dread'?'Three very different stories':'Who you could follow':'Ways to keep it',p:'Choose one to read more.'},{cards:FAI.SUB[k].map(x=>[at('faith',k,x),face(x),FAI.P[x][1],cap(FAI.P[x][2])+'.',x])},
     {h:'Playing a believer'},{b:[{t:'Paths that come naturally',l:[F.cls],s:'None of this is a rule. Any class can keep any faith.'},{t:'Things you might say',l:F.say}]},{q:F.ask},...(F.note?[{b:[{t:'Talk to your DM',l:[F.note]}]}]:[])]};
 }
+// The Dragon Sage whose Song commands an element.
+const sageBox=k=>{const Z=FAI.P['s_'+k];return {t:`${Z[1]}, ${low(Z[2])}`,l:[Z[5]],to:['faith','sages','s_'+k],g:AE[k].g,img:face('s_'+k)}};
+// The arch-wyrds and Dragon Sages that a people leans toward, as cards. A card is a link once the faiths are open.
+const powers=k=>[...(k=='hird'?['hird']:[]),...(k=='empire'?FAI.SUB.sages:[]),...FAI.CUL[k].p.split(' ')].filter(x=>FAI.ART[x]).map(x=>x=='hird'?[at('faith','hird'),face(x),'The Hirdtree','The great wyrd whose roots stretch unseen across the world.',null]:[at('faith',FAI.P[x][0],x),face(x),FAI.P[x][1],`${cap(FAI.P[x][2])}. ${FAI.P[x][3]}.`,x]);
+const cards=(l,g)=>`<div class="j-cards">${l.map(([h,img,t,s,x])=>{const open=opened('faith'),tag=open?'a':'div';return `<${tag} class="j-card"${open?` href="${h}"`:''} style="--e:${g}"><img src="${esc(img)}" alt="" width="84" height="84" loading="lazy"><div><h3>${esc(t)}</h3><p>${esc(s)}</p>${x&&mine.faith==FAI.P[x][0]&&patronOf(mine)==x?'<span class="j-tag own">Yours</span>':''}</div></${tag}>`}).join('')}</div>`;
 // Entries that suit this one, strongest first: [kind, key, why]
 function matches(kind,k){
   const a=o=>Object.entries(o||{}), by=(src,f)=>Object.keys(src).filter(x=>src[x][f][k]).map(x=>[x,src[x][f][k],tieOf(src[x],f,k)]).sort((x,y)=>y[2]-x[2]);
@@ -1091,7 +1128,7 @@ function chooser(kind,k,p){
     :`<button type="button" class="main" data-choose="${[kind,k,p].filter(Boolean).join('.')}">Choose ${esc(low(name))}</button>${was?`<p>This would replace ${esc(low(was))}.</p>`:''}`}</div>`;
 }
 let order='match', words='', hay={};
-const flat=e=>[e.t,e.line,e.r,...e.blocks.flatMap(b=>b.b?b.b.flatMap(x=>[x.t,...x.l,x.s||'']):b.q||b.cards?.map(x=>x[2]+' '+x[3]+' '+FAI.P[x[4]][3]+' '+FAI.P[x[4]][5])||[])].join(' ').toLowerCase();
+const flat=e=>[e.t,e.line,e.r,...e.blocks.flatMap(b=>b.b?b.b.flatMap(x=>[x.t,...x.l,x.s||'']):b.q||b.cards?.map(x=>x[2]+' '+x[3]+(x[4]?' '+FAI.P[x[4]][3]+' '+FAI.P[x[4]][5]:''))||[])].join(' ').toLowerCase();
 const seenAll=kind=>Object.keys(BOOK[kind].list);
 function drawCards(kind){
   const d=mine.done[kind], pct=d.pct||{}, find=words.toLowerCase().split(/\s+/).filter(Boolean);
@@ -1117,7 +1154,7 @@ function drawRead(kind,k,p){
   read.innerHTML=`<div class="in"><nav class="j-crumb" aria-label="Where you are"><a href="${at(kind)}">All ${BOOK[kind].many}</a>${p?`<a href="${at('faith',k)}">${esc(full3('faith',k))}</a>`:''}</nav>
   <div class="j-head${e.big?'':' small'}"><div><h1 id="j-rt" tabindex="-1">${esc(e.t)}</h1><p class="j-line">${esc(e.line)}</p>${pct!=null&&pct!==false?`<p>${mine.done[kind].pick==k?'<span class="j-tag">Suggested</span>':''}${pct?pct+'% match with your answers':'Your answers did not point here, but you can still choose it.'}</p>`:''}<p class="j-lead">${esc(e.r)}</p>${e.q?`<blockquote>\u201c${esc(e.q[0])}\u201d<p class="j-soft">${esc(cap(e.q[1]))}</p></blockquote>`:''}${chooser(kind,k,p)}</div><img src="${esc(e.img)}" alt="${esc(e.alt||'')}"></div>
   ${other?`<p style="margin-top:22px;max-width:none">The Church has two roads, and each has its own blessing. This one is ${k=='hearth'?'duty':'passion'}. <a href="${at('faith',other)}">Read about the road of ${k=='hearth'?'passion':'duty'}</a>.</p>`:''}
-  ${e.blocks.map(b=>b.cards?`<div class="j-cards">${b.cards.map(([h,img,t,s,x])=>`<a class="j-card" href="${h}" style="--e:${e.g}"><img src="${esc(img)}" alt="" width="84" height="84" loading="lazy"><div><h3>${esc(t)}</h3><p>${esc(s)}</p>${isMine('faith',k,x)?'<span class="j-tag own">Yours</span>':''}</div></a>`).join('')}</div>`:asHTML({blocks:[b]})).join('')}
+  ${e.blocks.map(b=>b.cards?(b.h?`<h2>${esc(b.h)}</h2>`:'')+cards(b.cards,e.g):asHTML({blocks:[b]})).join('')}
   ${beside(kind,k,p)}${p?'':like(kind,k)}
   <div style="margin-top:34px">${chooser(kind,k,p)}</div>
   <div class="j-step"><a href="${P[0]}">\u2190 ${esc(P[1])}</a><a href="${N[0]}">${esc(N[1])} \u2192</a></div><div class="j-acts" style="margin-top:18px">${back}</div></div>`;
@@ -1217,6 +1254,6 @@ function mount(kind){
   addEventListener('storage',e=>{if(e.key==KEY){load();refresh()}});addEventListener('hashchange',route);
   refresh();route();
 }
-return {mount,put,finish,at,entry,lean,options,pack,unpack,report,asText,patronOf,AE,get now(){return load()},onChange:f=>watchers.push(f),get open(){return !!full&&!full.hidden}};
+return {mount,put,finish,at,entry,powers:k=>powers(k),powerCards:k=>cards(powers(k),PEO.L[k].g),sage:k=>boxes([sageBox(k)]),lean,options,pack,unpack,report,asText,patronOf,AE,get now(){return load()},onChange:f=>watchers.push(f),get open(){return !!full&&!full.hidden}};
 
 })();

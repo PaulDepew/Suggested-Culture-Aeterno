@@ -98,6 +98,7 @@ function result(){
   const nt=e.note||(e.sp=='Human'?HUMAN:''); $('dm').hidden=!nt; $('dm').innerHTML=nt?`<b>Talk to your DM</b><p>${nt}</p>`:'';
   const sample=NAME[k](); $('sample').textContent=sample; last={r,k,e,subs,who,af,sample,nt};
   $('another').onclick=()=>{let s;do s=NAME[k]();while(s==last.sample);$('sample').textContent=last.sample=s};
+  $('powers').hidden=!journey.powers(k).length;
   $('asks').innerHTML=e.ask.map(x=>`<li>${x}</li>`).join('');
   $('affbox').innerHTML=af?`<h3 style="color:${af.g}">${af.title}</h3>${af.body.map(x=>`<p>${x}</p>`).join('')}`:`<h3>Do you know your Aether affinity?</h3><p>Everyone in Aeterno leans toward one element. <a href="https://pauldepew.github.io/Aether-Affinity/">Take the Aether Affinity quiz</a>, then choose \u201cChange my answers\u201d and press Back to add it here.</p>`;
   $('subs').innerHTML=subs.map(x=>`<a class="box" href="${journey.at('people',x)}" style="--c:${L[x].g}"><img src="${face(x)}" alt="" width="320" height="320"><h3>${L[x].n}</h3><p>${L[x].r.split('. ').slice(0,2).join('. ')}.</p><p class="small" style="color:var(--soft)">${kind(x)}. ${r.pct(x)}% match.</p><p class="go">Read the full entry</p></a>`).join('');
@@ -105,6 +106,7 @@ function result(){
   const w=Object.keys(notes).map(Number).filter(i=>i<N&&notes[i]?.trim()).sort((a,b)=>a-b); last.w=w;
   $('words').hidden=!w.length; $('words').querySelector('dl').innerHTML=w.map(i=>`<dt>${esc(title(i))}</dt><dd>${esc(notes[i].trim())}</dd>`).join('');
   journey.finish('people',k,Object.fromEntries(K.map(x=>[x,r.pct(x)])));
+  $('powercards').innerHTML=journey.powerCards(k); // after the result is saved, so that the links are open where they can be
   journey.put({people:k},fresh); if(w.length)journey.put({words:{people:w.map(i=>[title(i),notes[i].trim()])}},fresh); fresh=false;
   $('said').textContent=''; show('res'); save();
 }
