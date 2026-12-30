@@ -1085,7 +1085,7 @@ function choose(kind,k,p){const o={[kind]:k};if(kind=='faith')o.patron=p||patron
 function entry(kind,k,p){
   if(kind=='aether'){const A=AE[k],rare=['aether','malicor'].includes(k);return {t:A.n,line:`${cap(A.t)}. The element of ${A.m}.`,g:A.g,img:elementArt(k),r:A.r,blocks:[
     {h:'At a glance'},{b:[{t:'Core values',l:[rare?'This is a rare affinity. Ask your DM before you choose it.':A.tr+'.']},{t:A.order,l:[rare?`The purest form of ${A.order}.`:`An element of ${A.order}.${A.sub?` When it stands close behind another element: ${A.sub[0].toLowerCase()+A.sub.slice(1)}`:''}`]}]},
-    {h:'What it gives you'},{b:[{t:`Always: ${A.always[0]}`,l:[A.always[2]],s:A.always[1]+'.'},{t:`Once per Long Rest: ${A.perk[0]}`,l:[A.perk[1]],g:A.g}]},...(rare?[]:[{h:'The Dragon Sage who sang it'},{b:[sageBox(k)]}])]}}
+    {h:'What it gives you'},{b:[{t:`Always: ${A.always[0]}`,l:[A.always[2]],s:A.always[1]+'.'},{t:`Once per Long Rest: ${A.perk[0]}`,l:[A.perk[1]],g:A.g}]}]}}
   if(kind=='people'){const P=PEO.L[k],G=PEO.GIFT[k],nt=P.note||(P.sp=='Human'?HUMAN:'');return {t:P.n,line:`${P.n.endsWith(P.sp)?'':P.sp+'. '}${cap(P.t)}.`,g:P.g,img:peopleArt(k),alt:P.look,big:true,r:P.r,q:P.q,blocks:[
     {h:'Who they are'},{b:[{t:'Their history',l:[P.hist],g:P.g}]},{b:[{t:`What they believe: ${P.creed[0]}`,l:[P.creed[1]]},{t:'How others see them',l:[P.seen]}]},{b:[{t:'How they look',l:[P.look]},{t:'What they wear',l:[P.dress]}]},
     ...(powers(k).length?[{h:'The powers they know',p:'Few peoples keep only one faith. These names come up most often.'},{cards:powers(k)}]:[]),{h:'What they give you'},{b:[{t:'Languages',l:[PEO.tongues(k)],s:G.more},{t:'Tool proficiency',l:[G.tool+'.']}]},{b:[{t:`Once per Long Rest: ${G.name}`,l:[G.text],g:P.g}]},
@@ -1100,8 +1100,6 @@ function entry(kind,k,p){
     {h:god?k=='order'?'The houses you could serve':k=='dread'?'Three very different stories':'Who you could follow':'Ways to keep it',p:'Choose one to read more.'},{cards:FAI.SUB[k].map(x=>[at('faith',k,x),face(x),FAI.P[x][1],cap(FAI.P[x][2])+'.',x])},
     {h:'Playing a believer'},{b:[{t:'Paths that come naturally',l:[F.cls],s:'None of this is a rule. Any class can keep any faith.'},{t:'Things you might say',l:F.say}]},{q:F.ask},...(F.note?[{b:[{t:'Talk to your DM',l:[F.note]}]}]:[])]};
 }
-// The Dragon Sage whose Song commands an element.
-const sageBox=k=>{const Z=FAI.P['s_'+k];return {t:`${Z[1]}, ${low(Z[2])}`,l:[Z[5]],to:['faith','sages','s_'+k],g:AE[k].g,img:face('s_'+k)}};
 // The arch-wyrds and Dragon Sages that a people leans toward, as cards. A card is a link once the faiths are open.
 const powers=k=>[...(k=='hird'?['hird']:[]),...(k=='empire'?FAI.SUB.sages:[]),...FAI.CUL[k].p.split(' ')].filter(x=>FAI.ART[x]).map(x=>x=='hird'?[at('faith','hird'),face(x),'The Hirdtree','The great wyrd whose roots stretch unseen across the world.',null]:[at('faith',FAI.P[x][0],x),face(x),FAI.P[x][1],`${cap(FAI.P[x][2])}. ${FAI.P[x][3]}.`,x]);
 const cards=(l,g)=>`<div class="j-cards">${l.map(([h,img,t,s,x])=>{const open=opened('faith'),tag=open?'a':'div';return `<${tag} class="j-card"${open?` href="${h}"`:''} style="--e:${g}"><img src="${esc(img)}" alt="" width="84" height="84" loading="lazy"><div><h3>${esc(t)}</h3><p>${esc(s)}</p>${x&&mine.faith==FAI.P[x][0]&&patronOf(mine)==x?'<span class="j-tag own">Yours</span>':''}</div></${tag}>`}).join('')}</div>`;
@@ -1254,6 +1252,6 @@ function mount(kind){
   addEventListener('storage',e=>{if(e.key==KEY){load();refresh()}});addEventListener('hashchange',route);
   refresh();route();
 }
-return {mount,put,finish,at,entry,powers:k=>powers(k),powerCards:k=>cards(powers(k),PEO.L[k].g),sage:k=>boxes([sageBox(k)]),lean,options,pack,unpack,report,asText,patronOf,AE,get now(){return load()},onChange:f=>watchers.push(f),get open(){return !!full&&!full.hidden}};
+return {mount,put,finish,at,entry,powers:k=>powers(k),powerCards:k=>cards(powers(k),PEO.L[k].g),lean,options,pack,unpack,report,asText,patronOf,AE,get now(){return load()},onChange:f=>watchers.push(f),get open(){return !!full&&!full.hidden}};
 
 })();
