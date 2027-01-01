@@ -915,6 +915,8 @@ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch{}};
 const pack=c=>FIELDS.map(f=>encodeURIComponent(c[f]??'').replace(/~/g,'%7E')).join('~');
 const unpack=s=>{try{const v=s.split('~').map(decodeURIComponent);return clean(Object.fromEntries(FIELDS.map((f,i)=>[f,v[i]])))}catch{return clean({})}};
 const link=k=>ROOT+SITE[k].path+(mine.who||KINDS.some(x=>mine[x])?'#c='+pack(mine)+'~'+KINDS.filter(x=>mine.done[x]).join('.'):'');
+// The living map of the world, where a finished character can walk the roads. It sits at another address, so the character goes in the link.
+const MAP='https://lostamongpines.com/', travel=()=>`<a class="j-go" href="${esc(`${MAP}#/travel/${pack({...mine,patron:patronOf(mine)})}`)}">Travel the Map</a>`;
 const missing=c=>KINDS.filter(k=>!c[k]);
 /** Save part of the character. fresh: the player has just chosen it, so it replaces what was there. */
 function put(part,fresh=true){
@@ -1173,7 +1175,7 @@ function drawBar(){
 }
 function drawNext(){
   const l=left(), html=l.length?`<div><h3>Step ${4-l.length} of 3: ${SITE[l[0]].find.replace(/^F/,'f')}</h3><p>${3-l.length?`You have ${list(KINDS.filter(k=>mine[k]).map(k=>short(k,mine[k])))}. `:''}What you find here carries over, and nudges the next quiz.${l.length==1?' After that, you get one report about your whole character.':''}</p></div><a class="j-go" href="${esc(link(l[0]))}">${SITE[l[0]].find}</a>`
-    :`<div><h3>Your character is complete</h3><p>${esc(list(KINDS.map(k=>short(k,mine[k]))))}. See how they fit together, with everything that goes on your sheet.</p></div><button type="button" class="j-go" data-j="open">See my whole character</button>`;
+    :`<div><h3>Your character is complete</h3><p>${esc(list(KINDS.map(k=>short(k,mine[k]))))}. See how they fit together, with everything that goes on your sheet. Or send them out to walk the roads of Aeterno in 3D.</p></div><div class="j-acts"><button type="button" class="j-go" data-j="open">See my whole character</button>${travel().replace('j-go','j-go ghost')}</div>`;
   const s=mine.done[here]?.pick, own=s&&mine[here]&&mine[here]!=s;
   document.querySelectorAll('[data-journey-next]').forEach(x=>{x.className='j-next';x.innerHTML=(own?`<p class="j-own"><b>Your own choice: ${esc(full3(here,mine[here]))}.</b> The quiz suggested ${esc(low(full3(here,s)))}. <button type="button" class="j-link" data-j="suggested">Use the suggestion instead</button></p>`:'')+html});
   document.querySelectorAll('[data-journey-explore]').forEach(x=>{x.innerHTML=here&&opened(here)?wayIn():''});
@@ -1191,9 +1193,9 @@ function drawFull(){
   }
   const r=report(c); full.style.setProperty('--c',r.g);
   full.innerHTML=`<div class="in"><div class="j-top"><div class="j-txt"><p>${shared?'Somebody shared this character with you':'A character of Aeterno'}</p><h1 id="j-title" tabindex="-1">${esc(r.title)}</h1><p class="j-line">${esc(r.line)}</p><p class="j-lead">${esc(r.lead)}</p>
-   <div class="j-acts"><button type="button" class="main" data-j="image">Copy as image</button><button type="button" data-j="text">Copy as text</button><button type="button" data-j="link">Copy link</button></div><p class="j-soft" id="j-said" role="status"></p></div>
+   <div class="j-acts">${shared?'':travel()}<button type="button" class="${shared?'main':''}" data-j="image">Copy as image</button><button type="button" data-j="text">Copy as text</button><button type="button" data-j="link">Copy link</button></div><p class="j-soft" id="j-said" role="status"></p></div>
    <div class="j-art"><img src="${esc(r.art)}" alt="${esc(r.alt)}"><div class="j-seals">${r.seals.map(([s,n])=>`<img src="${esc(s)}" alt="Emblem: ${esc(n)}" title="${esc(n)}">`).join('')}</div></div></div>
-   ${asHTML(r)}${shared?`<div class="j-acts" style="margin-top:36px"><a class="j-go" href="${esc(ROOT+SITE.aether.path)}">Build my own character</a></div>`:`<h2>Change a piece</h2><p class="j-help">Try another combination. The report updates as you choose.</p>${selects(c)}${KINDS.some(opened)?wayIn():''}<div class="j-acts" style="margin-top:24px"><button type="button" class="main" data-j="image">Copy as image</button><button type="button" data-j="close">${back}</button><button type="button" data-j="reset">Start a new character</button></div>`}</div>`;
+   ${asHTML(r)}${shared?`<div class="j-acts" style="margin-top:36px"><a class="j-go" href="${esc(ROOT+SITE.aether.path)}">Build my own character</a></div>`:`<h2>Change a piece</h2><p class="j-help">Try another combination. The report updates as you choose.</p>${selects(c)}${KINDS.some(opened)?wayIn():''}<div class="j-acts" style="margin-top:24px">${travel()}<button type="button" data-j="image">Copy as image</button><button type="button" data-j="close">${back}</button><button type="button" data-j="reset">Start a new character</button></div>`}</div>`;
 }
 // The report and the encyclopedia each take the place of the quiz while they are open.
 function pane(p){
